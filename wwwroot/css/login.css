@@ -1,0 +1,205 @@
+:root {
+    --nest-bg: #f2f4f7;
+    --nest-surface: #ffffff;
+    --nest-accent: #ea2845;
+    --nest-accent-hover: #c81b36;
+    --nest-text: #161a22;
+    --nest-muted: #5f6675;
+    --nest-border: #d9dee8;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+.nest-login-body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(234, 40, 69, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 86%, rgba(22, 26, 34, 0.1), transparent 40%),
+        linear-gradient(155deg, #edf2f7 0%, #f6f8fb 45%, #e6ebf3 100%);
+}
+
+.nest-login-shell {
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding: 2rem;
+    border-radius: 24px;
+    width: min(920px, 100%);
+    min-height: min(560px, calc(100vh - 2rem));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(234, 40, 69, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.14), transparent 38%),
+        linear-gradient(150deg, #eef2f8 0%, #f8f9fb 45%, #e7ecf5 100%);
+    box-shadow: 0 24px 60px rgba(22, 26, 34, 0.11);
+}
+
+.nest-login-noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #000,
+        #000 1px,
+        transparent 1px,
+        transparent 6px
+    );
+}
+
+.nest-login-panel {
+    position: relative;
+    z-index: 1;
+    width: min(430px, 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    background: var(--nest-surface);
+    border: 1px solid var(--nest-border);
+    box-shadow: 0 20px 42px rgba(22, 26, 34, 0.16);
+    animation: nest-rise 500ms ease-out;
+}
+
+.nest-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.85rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    color: var(--nest-muted);
+    letter-spacing: 0.03em;
+}
+
+.nest-brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--nest-accent);
+    box-shadow: 0 0 0 5px rgba(234, 40, 69, 0.13);
+}
+
+.nest-title {
+    margin: 0;
+    color: var(--nest-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nest-subtitle {
+    margin-top: 0.6rem;
+    margin-bottom: 1.5rem;
+    color: var(--nest-muted);
+    font-family: "Space Grotesk", sans-serif;
+    max-width: 30ch;
+}
+
+.nest-form {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.nest-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    color: var(--nest-text);
+    font-weight: 600;
+}
+
+.nest-input {
+    width: 100%;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--nest-border);
+    padding: 0 0.85rem;
+    background: #fbfcfe;
+    color: var(--nest-text);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.nest-input:focus {
+    outline: none;
+    border-color: var(--nest-accent);
+    box-shadow: 0 0 0 4px rgba(234, 40, 69, 0.17);
+    transform: translateY(-1px);
+}
+
+.nest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.nest-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--nest-muted);
+    font-size: 0.92rem;
+}
+
+.nest-link {
+    color: var(--nest-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nest-link:hover {
+    color: var(--nest-accent-hover);
+    text-decoration: underline;
+}
+
+.nest-submit {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    height: 48px;
+    background: linear-gradient(135deg, #ea2845 0%, #f43f5e 100%);
+    color: #fff;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.nest-submit:hover {
+    background: linear-gradient(135deg, #d81f3d 0%, #e82e50 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(234, 40, 69, 0.3);
+}
+
+@keyframes nest-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 767px) {
+    .nest-login-shell {
+        padding: 1rem;
+        min-height: auto;
+        border-radius: 16px;
+    }
+
+    .nest-login-panel {
+        padding: 1.1rem;
+        border-radius: 14px;
+    }
+}
